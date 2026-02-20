@@ -1,0 +1,79 @@
+/* MeetMind AI - Content Script Styles (injected into Google Meet) */
+
+#meetmind-recording-indicator {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 999999;
+    animation: meetmind-slide-in 0.3s ease forwards;
+}
+
+.meetmind-indicator-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(13, 15, 20, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 24px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #f1f2f6;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 107, 107, 0.15);
+}
+
+.meetmind-indicator-content svg {
+    color: #ff6b6b;
+}
+
+.meetmind-pulse {
+    width: 8px;
+    height: 8px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    animation: meetmind-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes meetmind-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes meetmind-slide-in {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.meetmind-fade-out {
+    animation: meetmind-fade-out 0.3s ease forwards !important;
+}
+
+@keyframes meetmind-fade-out {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+}

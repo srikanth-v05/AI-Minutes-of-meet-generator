@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetMind AI</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <span class="material-icons-round">psychology</span>
+        </div>
+        <div class="logo-text">
+          <h1>MeetMind<span class="accent">AI</span></h1>
+          <p class="tagline">Meeting Intelligence</p>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="status-dot"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </header>
+
+    <!-- Connection Status -->
+    <div class="connection-bar" id="connectionBar">
+      <span class="material-icons-round">cloud_done</span>
+      <span>Backend Connected</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Recording Section -->
+      <section class="recording-section" id="recordingSection">
+        <div class="meeting-info" id="meetingInfo" style="display:none;">
+          <span class="material-icons-round">videocam</span>
+          <span id="meetingName">Google Meet Session</span>
+        </div>
+
+        <div class="timer-display" id="timerDisplay" style="display:none;">
+          <div class="timer-ring">
+            <svg viewBox="0 0 100 100">
+              <circle class="timer-bg" cx="50" cy="50" r="45"/>
+              <circle class="timer-progress" cx="50" cy="50" r="45" id="timerProgress"/>
+            </svg>
+            <div class="timer-text">
+              <span id="timerValue">00:00</span>
+              <span class="timer-label">Recording</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="waveform-container" id="waveform" style="display:none;">
+          <canvas id="waveformCanvas" width="300" height="60"></canvas>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="btnStartRecording">
+            <span class="material-icons-round">mic</span>
+            <span>Start Recording</span>
+          </button>
+          <button class="btn btn-danger" id="btnStopRecording" style="display:none;">
+            <span class="material-icons-round">stop</span>
+            <span>Stop Recording</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Processing Section -->
+      <section class="processing-section" id="processingSection" style="display:none;">
+        <div class="processing-animation">
+          <div class="brain-icon">
+            <span class="material-icons-round">psychology</span>
+          </div>
+          <div class="processing-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+          </div>
+        </div>
+        <h3>Processing Meeting</h3>
+        <div class="progress-steps">
+          <div class="step" id="stepTranscribe">
+            <span class="material-icons-round">hearing</span>
+            <span>Transcribing Audio</span>
+            <div class="step-loader"></div>
+          </div>
+          <div class="step" id="stepDiarize">
+            <span class="material-icons-round">people</span>
+            <span>Identifying Speakers</span>
+            <div class="step-loader"></div>
+          </div>
+          <div class="step" id="stepAnalyze">
+            <span class="material-icons-round">auto_awesome</span>
+            <span>AI Analysis</span>
+            <div class="step-loader"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display:none;">
+        <div class="results-header">
+          <h2 id="meetingTitle">Meeting Results</h2>
+          <div class="sentiment-badge" id="sentimentBadge">
+            <span class="material-icons-round">mood</span>
+            <span id="sentimentText">Positive</span>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+          <button class="tab-btn active" data-tab="summary">
+            <span class="material-icons-round">summarize</span>
+            Summary
+          </button>
+          <button class="tab-btn" data-tab="transcript">
+            <span class="material-icons-round">notes</span>
+            Transcript
+          </button>
+          <button class="tab-btn" data-tab="actions">
+            <span class="material-icons-round">task_alt</span>
+            Actions
+          </button>
+          <button class="tab-btn" data-tab="details">
+            <span class="material-icons-round">info</span>
+            Details
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+          <!-- Summary Tab -->
+          <div class="tab-pane active" id="tabSummary">
+            <div class="card">
+              <h4><span class="material-icons-round">groups</span> Participants</h4>
+              <div class="participants-list" id="participantsList"></div>
+            </div>
+            <div class="card">
+              <h4><span class="material-icons-round">description</span> Executive Summary</h4>
+              <p id="executiveSummary"></p>
+            </div>
+            <div class="card">
+              <h4><span class="material-icons-round">format_list_bulleted</span> Key Discussion Points</h4>
+              <ul id="discussionPoints"></ul>
+            </div>
+          </div>
+
+          <!-- Transcript Tab -->
+          <div class="tab-pane" id="tabTranscript">
+            <div class="card transcript-card">
+              <div class="transcript-content" id="transcriptContent"></div>
+            </div>
+          </div>
+
+          <!-- Actions Tab -->
+          <div class="tab-pane" id="tabActions">
+            <div class="card">
+              <h4><span class="material-icons-round">gavel</span> Decisions Made</h4>
+              <ul id="decisionsList"></ul>
+            </div>
+            <div class="card">
+              <h4><span class="material-icons-round">assignment</span> Action Items</h4>
+              <div id="actionItems"></div>
+            </div>
+            <div class="card">
+              <h4><span class="material-icons-round">event</span> Deadlines</h4>
+              <ul id="deadlinesList"></ul>
+            </div>
+          </div>
+
+          <!-- Details Tab -->
+          <div class="tab-pane" id="tabDetails">
+            <div class="card">
+              <h4><span class="material-icons-round">data_object</span> Raw JSON Output</h4>
+              <pre class="json-output" id="jsonOutput"></pre>
+            </div>
+            <div class="card actions-row">
+              <button class="btn btn-secondary" id="btnCopyJson">
+                <span class="material-icons-round">content_copy</span>
+                Copy JSON
+              </button>
+              <button class="btn btn-secondary" id="btnDownload">
+                <span class="material-icons-round">download</span>
+                Download
+              </button>
+              <button class="btn btn-secondary" id="btnNewRecording">
+                <span class="material-icons-round">refresh</span>
+                New Recording
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error Section -->
+      <section class="error-section" id="errorSection" style="display:none;">
+        <div class="error-icon">
+          <span class="material-icons-round">error_outline</span>
+        </div>
+        <h3>Something went wrong</h3>
+        <p id="errorMessage"></p>
+        <button class="btn btn-primary" id="btnRetry">
+          <span class="material-icons-round">refresh</span>
+          Try Again
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>MeetMind AI v1.0</span>
+      <a href="#" id="settingsLink">
+        <span class="material-icons-round">settings</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Settings</h3>
+        <button class="btn-icon" id="closeSettings">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label>Backend URL</label>
+          <input type="text" id="backendUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+        </div>
+        <div class="setting-group">
+          <label>Audio Quality</label>
+          <select id="audioQuality">
+            <option value="low">Low (faster processing)</option>
+            <option value="medium" selected>Medium (balanced)</option>
+            <option value="high">High (best accuracy)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>Auto-process after recording</label>
+          <label class="toggle">
+            <input type="checkbox" id="autoProcess" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="saveSettings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
